@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AI To-Do List</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Bootstrap CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background: #f8f9fa; }
+        .todo-container { max-width: 500px; margin: 40px auto; }
+        .completed { text-decoration: line-through; color: #888; }
+    </style>
+</head>
+<body>
+    <div class="container todo-container">
+        <h2 class="mb-4 text-center">AI To-Do List</h2>
+        <div class="input-group mb-3">
+            <input type="text" id="todo-input" class="form-control" placeholder="Add a new task...">
+            <button class="btn btn-primary" id="add-btn">Add</button>
+        </div>
+        <ul class="list-group" id="todo-list"></ul>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        const todoInput = document.getElementById('todo-input');
+        const addBtn = document.getElementById('add-btn');
+        const todoList = document.getElementById('todo-list');
+
+        let todos = JSON.parse(localStorage.getItem('todos')) || [];
+
+        function renderTodos() {
+            todoList.innerHTML = '';
+            todos.forEach((todo, idx) => {
+                const li = document.createElement('li');
+                li.className = 'list-group-item d-flex justify-content-between align-items-center';
+                if (todo.completed) li.classList.add('completed');
+
+                // Create span for text
+                const span = document.createElement('span');
+                span.style.flex = '1';
+                span.style.cursor = 'pointer';
+                span.textContent = todo.text;
+                span.addEventListener('click', () => toggleComplete(idx));
+
+                // Create delete button
+                const delBtn = document.createElement('button');
+                delBtn.className = 'btn btn-danger btn-sm';
+                delBtn.textContent = 'Delete';
+                delBtn.addEventListener('click', () => deleteTodo(idx));
+
+                li.appendChild(span);
+                li.appendChild(delBtn);
+                todoList.appendChild(li);
+            });
+        }
+
+        function addTodo() {
+            const text = todoInput.value.trim();
+            if (text) {
+                todos.push({ text, completed: false });
+                saveTodos();
+                renderTodos();
+                todoInput.value = '';
+            }
+        }
+
+        function deleteTodo(idx) {
+            todos.splice(idx, 1);
+            saveTodos();
+            renderTodos();
+        }
+
+        function toggleComplete(idx) {
+            todos[idx].completed = !todos[idx].completed;
+            saveTodos();
+            renderTodos();
+        }
+
+        function saveTodos() {
+            localStorage.setItem('todos', JSON.stringify(todos));
+        }
+
+        addBtn.addEventListener('click', addTodo);
+        todoInput.addEventListener('keydown', e => {
+            if (e.key === 'Enter') addTodo();
+        });
+
+        renderTodos();
+    </script>
+    <!-- Optional: Add a Bootstrap Toast for feedback -->
+    <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 11">
+        <div id="toast" class="toast align-items-center text-bg-success border-0" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="d-flex">
+                <div class="toast-body" id="toast-body">
+                    Task added!
+                </div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+        </div>
+    </div>
+    <!-- Bootstrap JS CDN (for Toasts) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Expose functions globally if needed
+        window.addTask = addTodo;
+        window.removeTask = deleteTodo;
+
+        // Show Bootstrap toast on add
+        function showToast(message) {
+            const toastBody = document.getElementById('toast-body');
+            toastBody.textContent = message;
+            const toastEl = document.getElementById('toast');
+            const toast = new bootstrap.Toast(toastEl);
+            toast.show();
+        }
+
+        // Enhance addTodo to show toast
+        const originalAddTodo = addTodo;
+        function enhancedAddTodo() {
+            const text = todoInput.value.trim();
+            if (text) {
+                originalAddTodo();
+                showToast('Task added!');
+            }
+        }
+        addBtn.removeEventListener('click', addTodo);
+        addBtn.addEventListener('click', enhancedAddTodo);
+
+        // Update Enter keydown event for the input
+        todoInput.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                enhancedAddTodo();
+            }
+        });
+
+        // Add Bootstrap classes for better spacing
+        document.querySelector('.todo-container').classList.add('shadow', 'bg-white', 'rounded', 'p-4');
+        document.querySelector('h2').classList.add('fw-bold', 'text-primary');
+    </script>
+</body>
+</html>

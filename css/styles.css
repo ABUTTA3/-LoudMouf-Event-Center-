@@ -1,0 +1,147 @@
+body {
+    margin: 0px;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+/**********Navigation Styling**********/
+.site-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    background-color: rgb(61, 61, 212);
+}
+
+.site-logo {
+    font-size:  1.5rem;
+    font-weight:  bold;
+    color:  white;
+    text-decoration:  none;
+}
+
+.navbar a {
+    text-decoration: none;
+    color: white;
+    font-weight: bold;
+}
+
+.navbar ul {
+    display: flex;
+    list-style: none;
+}
+
+.navbar ul li {
+    margin-right: 10px;
+}
+
+/**********Main Content Styling**********/
+.site-main {
+    padding: 20px;
+}
+
+.welcome {
+    background-color: rgb(55, 67, 235);
+    padding: 40px 20px;
+    color: white;
+    border-radius: 25px;
+    text-align: center;
+}
+
+.welcome:hover {
+  box-shadow: rgba(0, 0, 0, 0.3) 0px 19px 38px, rgba(0, 0, 0, 0.22) 0px 15px 12px;
+}
+
+/**********Event Styling**********/
+.events {
+    margin-top:  20px;
+    padding: 40px 20px;
+    border-radius: 25px;
+}
+
+/*Individual event styling*/
+.event {
+    max-width: 300px;
+    padding: 20px;
+    text-align: center;
+    border-radius: 15px;
+    border: black 1px solid;
+}
+
+/*Individual event image styling*/
+.event img {
+    width: 100%;
+}
+
+/*Event grid styling*/
+.event-grid {  
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+}
+
+/*Media Queries for Tablets 768px in width or less*/
+@media screen and (max-width: 768px) {
+    .event-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/*Media Queries for Mobile Phones 600px in width or less*/
+@media screen and (max-width: 600px) {
+    .event-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/**********Footer Styling**********/
+.site-footer {
+    background-color: rgb(61, 61, 212);
+    color: white;
+    text-align: center;
+    padding: 4px 0;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 400px;
+    background-color: rgb(83, 161, 83);
+    padding: 20px;
+    border-radius: 25px;
+    color: rgb(19, 18, 18);
+}
+
+.form-container {
+    display: flex;
+    justify-content: center;
+    /* Example selector for a button inside the form */
+    /* The following properties were moved inside this block */
+}
+form button {
+    border-radius: 8px;
+    border-width: 2px;
+    border-style: solid;
+    border-color: rgb(36, 201, 36);
+    color: rgb(25, 199, 40);
+    cursor: pointer;
+}
+
+.map-container {
+    text-align: center;
+    max-width: 600px;
+    margin: 20px auto;
+}
+
+.center-content {
+    text-align: center;
+    font-family: sans-serif;
+    Margin-top: 40px;
+}
+.center-content address,
+.center-content ul {
+    display: inline-block;
+    text-align: left;
+    margin-top: 10px;
+}
